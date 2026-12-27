@@ -352,13 +352,13 @@ function StepContent({ step }: { step: DemoStep }) {
       return (
         <div className="space-y-4">
           <p className="text-sm text-ink-2">
-            The missing equipment ID exception remains in the queue until resolved.
-            Other requests with complete data auto-process; this one waits for a human.
+            This request waited in the exception queue until a coordinator selected the equipment.
+            Requests with complete data skip the queue.
           </p>
-          <div className="rounded-lg border border-flag bg-flag-light p-3 text-sm">
+          <div className="rounded-lg border border-hairline bg-paper p-3 text-sm">
             <div className="flex items-center justify-between">
-              <span className="text-[0.625rem] font-semibold uppercase tracking-wider text-flag">
-                Open exception
+              <span className="text-[0.625rem] font-semibold uppercase tracking-wider text-ink-2">
+                Resolved exception
               </span>
               <span className="font-mono text-xs text-ink-3">Resolved in step 6</span>
             </div>
@@ -426,7 +426,7 @@ function StatePanel({
     { key: "equipment_id", value: completedSteps.has("create") ? "W2-HVAC-02" : completedSteps.has("missing") ? "MISSING" : "-" },
     { key: "assigned_to", value: completedSteps.has("notify") ? "R. Chen" : "-" },
     { key: "ack_sent", value: completedSteps.has("acknowledge") ? "Yes" : "No" },
-    { key: "exceptions", value: completedSteps.has("exception") ? "0 open (1 resolved)" : completedSteps.has("missing") ? "1 open" : "0" },
+    { key: "exceptions", value: completedSteps.has("create") ? "0 open (1 resolved)" : completedSteps.has("missing") ? "1 open" : "0" },
   ];
 
   return (
